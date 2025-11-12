@@ -32,12 +32,24 @@ namespace ConsoleAppAccount.Domain
 
         public void Deposit(double amount)
         {
+            Console.WriteLine();
+            Console.WriteLine("Deposit");
             _balance = _balance + amount;
         }
 
         public void Withdraw(double amount)
         {
-            _balance = _balance - amount;
+            Console.WriteLine();
+            Console.WriteLine("Withdraw");
+
+            if (SufficientFundsAvailable(amount))
+            {
+                _balance = _balance - amount;
+                return;
+            }
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Sufficient funds not available to withdraw this amount");
+            Console.ResetColor();
         }
 
         public int AccountNo
@@ -49,7 +61,19 @@ namespace ConsoleAppAccount.Domain
             get { return _name; }
         }
         public double Balance
-        { get { return _balance; } 
+        {
+            get { return _balance; }
+        }
+
+        private bool SufficientFundsAvailable(double amount)
+        {
+            //Commented code is the basic code which can be converted to single line code below
+            //if (_balance - amount >= MIN_BALANCE)
+            //    return true;
+
+            //return false;
+
+            return _balance - amount >= MIN_BALANCE;
         }
 
     }
